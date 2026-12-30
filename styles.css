@@ -649,6 +649,9 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .highlights-list .year { color: var(--gold); font-size: 17px; }
 .achievements-grid { margin-bottom: 0; }
 
+[hidden] { display: none !important; }
+.not-found { min-height: 80dvh; }
+
 /* ── TABLES ── */
 .table-wrap { overflow-x: auto; }
 .data-table { width: 100%; min-width: 720px; border-collapse: collapse; font-variant-numeric: tabular-nums; }

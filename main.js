@@ -55,6 +55,14 @@ if (rankBy) {
 }
 drawRoster('dots');
 
+// No roster yet: point to BarPath instead of showing an empty table.
+if (!window.ROSTER.length) {
+  document.querySelectorAll('.table-wrap:has([data-roster]), [data-rank]').forEach(el => { el.hidden = true; });
+  document.querySelectorAll('[data-roster-intro], #roster .section-desc').forEach(el => {
+    el.textContent = 'See our lifters and their competition history on BarPath.';
+  });
+}
+
 // ── Scroll fade-in ──
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => {

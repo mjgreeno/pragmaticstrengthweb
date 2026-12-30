@@ -1,6 +1,6 @@
 // The roster shown on index.html (top 5) and roster.html (everyone).
-// One entry per lifter; lifts and total in kilograms, matching their BarPath page.
-// TODO: replace these placeholders with the real roster before this goes live.
-window.ROSTER = Array.from({ length: 10 }, () => ({
-  name: '[Lifter name]', weightClass: '[class]', squat: '[kg]', bench: '[kg]', deadlift: '[kg]', total: '[kg]', dots: '[score]',
-}));
+// Add one line per lifter: lifts and total in kilograms, matching their BarPath page.
+//   { name: 'First Last', weightClass: '90', squat: 0, bench: 0, deadlift: 0, total: 0, dots: 0 },
+// While the list is empty, both pages point to BarPath instead of showing a table.
+window.ROSTER = [
+];
