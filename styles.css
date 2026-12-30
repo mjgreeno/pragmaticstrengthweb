@@ -39,10 +39,16 @@ nav {
   border-bottom: 1px solid rgba(201,64,58,0.25);
 }
 
+.nav-logo { flex: none; }
+
 .nav-logo img {
-  height: 60px;
+  height: 50px;
   width: auto;
   display: block;
+}
+
+@media (min-width: 1100px) {
+  .nav-logo img { height: 36px; } /* one-line logo */
 }
 
 .nav-links {
@@ -453,9 +459,9 @@ footer {
 }
 
 .footer-logo img {
-  height: 64px;
+  height: 60px;
   width: auto;
-  opacity: 0.6;
+  display: block;
 }
 
 .footer-copy {
@@ -717,6 +723,7 @@ body:has(.to-top) footer { padding-bottom: 96px; }
 }
 
 @media (max-width: 900px) {
+  .nav-links { gap: 22px; } /* leaves room for the logo */
   .story, .board, .proof, .in-person { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .proof { gap: 0; }
   #roster .story-photo { order: 1; }
