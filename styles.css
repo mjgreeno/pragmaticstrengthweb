@@ -657,6 +657,7 @@ html:has(.subnav) { scroll-padding-top: 132px; }
 .proof-figures dd { font-size: clamp(48px, 6vw, 80px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
 .proof-figures dt { font-size: 17px; color: #C4C4C4; }
 .proof-figures.row { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 24px 40px; padding: 0; }
+.proof-figures.row dd { font-size: clamp(44px, 4.4vw, 60px); white-space: nowrap; }
 .proof-figures.row > div { flex: 1 1 260px; justify-content: flex-end; }
 .highlights-title { font-size: 26px; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.01em; }
 .highlights-list { list-style: none; margin-bottom: 72px; }
@@ -697,6 +698,10 @@ html:has(.subnav) { scroll-padding-top: 132px; }
 .js .fade-up.visible { opacity: 1; transform: none; }
 
 /* ── RESPONSIVE ── */
+@media (max-width: 1240px) {
+  .proof-figures.row > div { flex-basis: max(260px, 40%); }
+}
+
 @media (max-width: 900px) {
   .story, .board, .proof, .in-person { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .proof { gap: 0; }
