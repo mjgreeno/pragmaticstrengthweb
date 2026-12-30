@@ -10,7 +10,7 @@ Website for Pragmatic Strength — elite powerlifting coaching led by Michael Gr
 ├── heidi.html      # Heidi Howar, including in-person training
 ├── 404.html        # Page not found
 ├── styles.css      # All styles
-├── main.js         # Phone menu and scroll animations
+├── main.js         # Menus, back to top and scroll animations
 └── images/web/     # Compressed images the site uses (originals are in images/)
 ```
 

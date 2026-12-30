@@ -599,29 +599,31 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .coach-certs { list-style: none; margin-bottom: 32px; }
 .coach-body .btn-primary { margin-top: auto; }
 
-/* ── SECTION NAV (coach pages): floats in the right margin ── */
-.subnav { position: fixed; z-index: 90; }
-.subnav ul { list-style: none; background: rgba(20,20,20,0.94); border: 1px solid #3a3a3a; border-radius: 8px; padding: 4px; }
-.subnav a { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; padding: 0 8px; border-radius: 4px; font-size: 15px; font-weight: 500; white-space: nowrap; color: #C4C4C4; text-decoration: none; transition: color 200ms, background 200ms; }
-.subnav a:hover { color: var(--white); background: rgba(255,255,255,0.07); }
-.subnav a[aria-current] { color: var(--white); background: var(--red); }
-.subnav-toggle { display: none; }
+/* ── COACH DROPDOWNS (main menu) ── */
+.submenu { list-style: none; }
+.sub-toggle { background: none; border: 0; color: inherit; cursor: pointer; }
+.sub-toggle::before { content: ''; display: block; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 
-@media (min-width: 1440px) {
-  .subnav { top: calc(50% + 40px); right: clamp(8px, calc((100vw - 1420px) / 2), 32px); transform: translateY(-50%); }
-  body:has(.subnav) .stats-inner { max-width: 1200px; margin: 0 auto; }
+@media (min-width: 769px) {
+  .has-sub { position: relative; display: flex; align-items: center; height: 80px; }
+  .sub-toggle { display: grid; place-items: center; width: 28px; height: 44px; margin-right: -14px; color: var(--muted); }
+  .has-sub:hover .sub-toggle { color: var(--white); }
+  .submenu { display: none; position: absolute; top: 100%; left: -20px; min-width: 220px; padding: 8px; background: var(--bg2); border: 1px solid var(--border); border-top: 2px solid var(--red); border-radius: 0 0 8px 8px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+  .has-sub.open .submenu { display: block; }
+  .submenu a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; font-size: 16px; letter-spacing: 0; text-transform: none; color: #D0D0D0; white-space: nowrap; }
+  .submenu a:hover, .submenu a:focus-visible { color: var(--white); background: var(--red); }
 }
 
-@media (max-width: 1439px) {
-  .subnav { right: 20px; bottom: 20px; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; }
-  .subnav ul { display: none; min-width: 180px; background: var(--bg2); }
-  .subnav.open ul { display: block; }
-  .subnav a { font-size: 17px; min-height: 48px; padding: 0 16px; }
-  .js .subnav-toggle { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; font: inherit; font-size: 16px; font-weight: 600; color: var(--white); background: var(--bg2); border: 1px solid #666; border-radius: 24px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
-  .subnav-toggle::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
-  .subnav.open .subnav-toggle::after { transform: translateY(-2px) rotate(225deg); }
-  body:has(.subnav) footer { padding-bottom: 96px; }
+@media (min-width: 769px) and (hover: hover) {
+  .has-sub:hover:not(.dismissed) .submenu { display: block; }
 }
+
+/* ── BACK TO TOP ── */
+.to-top { position: fixed; right: 24px; bottom: 24px; z-index: 90; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; font-size: 16px; font-weight: 600; color: var(--white); text-decoration: none; background: var(--bg2); border: 1px solid #666; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.5); transition: background 200ms, opacity 200ms, visibility 200ms; }
+.to-top::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
+.to-top:hover { background: var(--red); border-color: var(--red); }
+.js .to-top:not(.visible) { opacity: 0; visibility: hidden; }
+body:has(.to-top) footer { padding-bottom: 96px; }
 
 /* ── COACH PAGES ── */
 .hero-michael .hero-bg { background-image: url('images/web/mg-curtain.webp'); background-size: auto 150%; background-position: right 8%; background-repeat: no-repeat; filter: none; }
@@ -728,6 +730,14 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .nav-links.open { display: flex; }
   .nav-links a { display: block; padding: 16px 0; font-size: 20px; color: var(--white); border-bottom: 1px solid var(--border); text-transform: none; letter-spacing: 0; }
   .nav-links a[aria-current] { box-shadow: none; color: var(--red-text); }
+  .has-sub { display: grid; grid-template-columns: minmax(0, 1fr) 60px; }
+  .sub-toggle { display: grid; place-items: center; border-bottom: 1px solid var(--border); }
+  .has-sub.open .sub-toggle::before { transform: translateY(2px) rotate(225deg); }
+  .submenu { display: none; grid-column: 1 / -1; padding: 4px 0 4px 20px; border-bottom: 1px solid var(--border); }
+  .has-sub.open .submenu { display: block; }
+  .submenu a { padding: 12px 0; font-size: 17px; border: 0; color: #C4C4C4; }
+  .nav-links.open { max-height: calc(100dvh - 80px); overflow-y: auto; }
+  .to-top { right: 16px; bottom: 16px; }
   .nav-links .nav-cta { margin-top: 20px; text-align: center; border: 0; }
   section { padding: 72px 20px; }
   #cta { padding: 80px 20px; }

@@ -14,38 +14,45 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); toggle.focus(); }
 });
 
-// ── Floating section nav on the coach pages ──
-const subnav = document.querySelector('.subnav');
-if (subnav) {
-  const subToggle = subnav.querySelector('.subnav-toggle');
-  const items = [...subnav.querySelectorAll('a')].map(link => ({ link, section: document.querySelector(link.hash) }));
-  let current;
+// ── Coach dropdowns ──
+// They open on hover (CSS); the arrow button covers touch, keyboard and phones.
+const dropdowns = [...document.querySelectorAll('.has-sub')];
 
-  const setSubnav = open => {
-    subnav.classList.toggle('open', open);
-    subToggle.setAttribute('aria-expanded', String(open));
-  };
+function setDropdown(item, open) {
+  item.classList.toggle('open', open);
+  item.querySelector('.sub-toggle').setAttribute('aria-expanded', String(open));
+}
 
-  // Mark the section in view, and name it on the small-screen button.
-  const markCurrent = () => {
-    const line = innerHeight * 0.4;
-    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-    const next = atEnd ? items.at(-1) : items.findLast(i => i.section.getBoundingClientRect().top <= line);
-    if (next === current) return;
-    current?.link.removeAttribute('aria-current');
-    current = next;
-    current?.link.setAttribute('aria-current', 'true');
-    subToggle.textContent = current ? current.link.textContent : 'On this page';
-  };
-
-  subToggle.addEventListener('click', () => setSubnav(!subnav.classList.contains('open')));
-  document.addEventListener('click', e => { if (!e.target.closest('.subnav-toggle')) setSubnav(false); });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && subnav.classList.contains('open')) { setSubnav(false); subToggle.focus(); }
+dropdowns.forEach(item => {
+  item.querySelector('.sub-toggle').addEventListener('click', () => {
+    const open = !item.classList.contains('open');
+    dropdowns.forEach(other => setDropdown(other, other === item && open));
   });
-  addEventListener('scroll', markCurrent, { passive: true });
-  addEventListener('resize', markCurrent);
-  markCurrent();
+  // Picking a section closes the dropdown even though the mouse is still over it.
+  item.querySelector('.submenu').addEventListener('click', () => {
+    setDropdown(item, false);
+    item.classList.add('dismissed');
+  });
+  item.addEventListener('mouseleave', () => item.classList.remove('dismissed'));
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.has-sub')) dropdowns.forEach(item => setDropdown(item, false));
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  dropdowns.forEach(item => {
+    if (item.classList.contains('open') && item.contains(document.activeElement)) item.querySelector('.sub-toggle').focus();
+    setDropdown(item, false);
+    if (item.matches(':hover')) item.classList.add('dismissed');
+  });
+});
+
+// ── Back to top (appears after one screen of scrolling) ──
+const toTop = document.querySelector('.to-top');
+if (toTop) {
+  const showToTop = () => toTop.classList.toggle('visible', scrollY > innerHeight * 0.8);
+  addEventListener('scroll', showToTop, { passive: true });
+  showToTop();
 }
 
 // ── Scroll fade-in ──

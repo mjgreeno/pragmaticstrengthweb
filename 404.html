@@ -22,8 +22,29 @@
     <a href="index.html" class="nav-logo"><img src="images/web/logo-white.webp" alt="Pragmatic Strength home" width="320" height="320" /></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="michael.html">Michael</a></li>
-      <li><a href="heidi.html">Heidi</a></li>
+      <li class="has-sub">
+        <a href="michael.html">Michael</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-michael" aria-label="Michael’s sections"></button>
+        <ul class="submenu" id="sub-michael">
+          <li><a href="michael.html#lifters">Lifters He’s Built</a></li>
+          <li><a href="michael.html#meets">Meets</a></li>
+          <li><a href="michael.html#building">BarPath</a></li>
+          <li><a href="michael.html#podcast">Podcast</a></li>
+          <li><a href="michael.html#cta">Apply</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="heidi.html">Heidi</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-heidi" aria-label="Heidi’s sections"></button>
+        <ul class="submenu" id="sub-heidi">
+          <li><a href="heidi.html#board">Westside Records</a></li>
+          <li><a href="heidi.html#meets">Meets</a></li>
+          <li><a href="heidi.html#coaching">Coaching</a></li>
+          <li><a href="heidi.html#in-person">In-Person Training</a></li>
+          <li><a href="heidi.html#podcast">Podcast</a></li>
+          <li><a href="heidi.html#cta">Apply</a></li>
+        </ul>
+      </li>
       <li><a href="index.html#roster">Roster</a></li>
       <li><a href="index.html#achievements">Results</a></li>
       <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSd1BbNhN-ocOUUdqk_Id2W2c6i5Ik6J5STpUUQZ2ntuthu8Iw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="nav-cta">Start Training</a></li>
