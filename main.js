@@ -14,12 +14,19 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); toggle.focus(); }
 });
 
-// ── Section nav on the coach pages: mark the section in view ──
-const subnav = document.querySelector('.subnav ul');
+// ── Floating section nav on the coach pages ──
+const subnav = document.querySelector('.subnav');
 if (subnav) {
+  const subToggle = subnav.querySelector('.subnav-toggle');
   const items = [...subnav.querySelectorAll('a')].map(link => ({ link, section: document.querySelector(link.hash) }));
   let current;
 
+  const setSubnav = open => {
+    subnav.classList.toggle('open', open);
+    subToggle.setAttribute('aria-expanded', String(open));
+  };
+
+  // Mark the section in view, and name it on the small-screen button.
   const markCurrent = () => {
     const line = innerHeight * 0.4;
     const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
@@ -27,12 +34,15 @@ if (subnav) {
     if (next === current) return;
     current?.link.removeAttribute('aria-current');
     current = next;
-    if (!current) return;
-    current.link.setAttribute('aria-current', 'true');
-    const { offsetLeft, offsetWidth } = current.link;
-    subnav.scrollTo({ left: offsetLeft - (subnav.clientWidth - offsetWidth) / 2 }); // keep it visible on phones
+    current?.link.setAttribute('aria-current', 'true');
+    subToggle.textContent = current ? current.link.textContent : 'On this page';
   };
 
+  subToggle.addEventListener('click', () => setSubnav(!subnav.classList.contains('open')));
+  document.addEventListener('click', e => { if (!e.target.closest('.subnav-toggle')) setSubnav(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && subnav.classList.contains('open')) { setSubnav(false); subToggle.focus(); }
+  });
   addEventListener('scroll', markCurrent, { passive: true });
   addEventListener('resize', markCurrent);
   markCurrent();

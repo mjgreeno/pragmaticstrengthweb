@@ -599,17 +599,29 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .coach-certs { list-style: none; margin-bottom: 32px; }
 .coach-body .btn-primary { margin-top: auto; }
 
-/* ── SECTION NAV (coach pages) ── */
-html:has(.subnav) { scroll-padding-top: 132px; }
-.subnav { position: sticky; top: 80px; z-index: 90; margin-top: 80px; background: var(--bg2); border-bottom: 1px solid var(--border); }
-.subnav ul { display: flex; gap: 36px; max-width: 1296px; margin: 0 auto; padding: 0 48px; list-style: none; overflow-x: auto; scrollbar-width: none; }
-.subnav ul::-webkit-scrollbar { display: none; }
-.subnav a { display: flex; align-items: center; height: 52px; font-size: 16px; font-weight: 500; white-space: nowrap; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; border-top: 3px solid transparent; transition: color 200ms; }
-.subnav a:hover { color: var(--white); }
-.subnav a:focus-visible { outline-offset: -3px; }
-.subnav a[aria-current] { color: var(--white); border-bottom-color: var(--red-lit); }
-#hero.hero-coach { min-height: max(560px, calc(100dvh - 133px)); }
-.hero-coach .hero-content { padding-top: 56px; }
+/* ── SECTION NAV (coach pages): floats in the right margin ── */
+.subnav { position: fixed; z-index: 90; }
+.subnav ul { list-style: none; background: rgba(20,20,20,0.94); border: 1px solid #3a3a3a; border-radius: 8px; padding: 4px; }
+.subnav a { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; padding: 0 8px; border-radius: 4px; font-size: 15px; font-weight: 500; white-space: nowrap; color: #C4C4C4; text-decoration: none; transition: color 200ms, background 200ms; }
+.subnav a:hover { color: var(--white); background: rgba(255,255,255,0.07); }
+.subnav a[aria-current] { color: var(--white); background: var(--red); }
+.subnav-toggle { display: none; }
+
+@media (min-width: 1440px) {
+  .subnav { top: calc(50% + 40px); right: clamp(8px, calc((100vw - 1420px) / 2), 32px); transform: translateY(-50%); }
+  body:has(.subnav) .stats-inner { max-width: 1200px; margin: 0 auto; }
+}
+
+@media (max-width: 1439px) {
+  .subnav { right: 20px; bottom: 20px; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; }
+  .subnav ul { display: none; min-width: 180px; background: var(--bg2); }
+  .subnav.open ul { display: block; }
+  .subnav a { font-size: 17px; min-height: 48px; padding: 0 16px; }
+  .js .subnav-toggle { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; font: inherit; font-size: 16px; font-weight: 600; color: var(--white); background: var(--bg2); border: 1px solid #666; border-radius: 24px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
+  .subnav-toggle::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
+  .subnav.open .subnav-toggle::after { transform: translateY(-2px) rotate(225deg); }
+  body:has(.subnav) footer { padding-bottom: 96px; }
+}
 
 /* ── COACH PAGES ── */
 .hero-michael .hero-bg { background-image: url('images/web/mg-curtain.webp'); background-size: auto 150%; background-position: right 8%; background-repeat: no-repeat; filter: none; }
@@ -725,9 +737,6 @@ html:has(.subnav) { scroll-padding-top: 132px; }
   .hero-content { padding: 120px 20px 56px; }
   .hero-overlay { background: linear-gradient(to bottom, rgba(12,12,12,0.78), rgba(12,12,12,0.86) 80%, #0C0C0C); }
   .hero-coach .dict-entry { max-width: none; }
-  #hero.hero-coach { min-height: 0; }
-  .hero-coach .hero-content { padding-top: 40px; }
-  .subnav ul { gap: 20px; padding: 0 20px; }
   .hero-michael .hero-bg { background-size: cover; background-position: 60% 20%; }
   .hero-michael .hero-overlay { background: linear-gradient(to bottom, rgba(12,12,12,0.6), rgba(12,12,12,0.85) 70%, #0C0C0C); }
   .stat-item { flex: 1 1 50%; min-width: 0; padding: 22px 12px; border-right: 0; }
